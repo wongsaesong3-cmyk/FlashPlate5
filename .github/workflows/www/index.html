@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FlashPlate5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>FlashPlate5</h1>
+    <p>สั่งอาหาร & เครื่องดื่มด่วน</p>
+  </header>
+
+  <nav class="categories">
+    <button class="cat-btn active" onclick="filterMenu('all', this)">ทั้งหมด</button>
+    <button class="cat-btn" onclick="filterMenu('food', this)">อาหาร</button>
+    <button class="cat-btn" onclick="filterMenu('drink', this)">เครื่องดื่ม</button>
+  </nav>
+
+  <main id="menu-list" class="menu-grid">
+    <!-- รายการอาหารจะถูกสร้างโดย app.js -->
+  </main>
+
+  <div id="cart-bar" class="cart-bar hidden" onclick="openCartModal()">
+    <span id="cart-count">0 รายการ</span>
+    <span id="cart-total">฿0</span>
+    <strong>ดูตะกร้า</strong>
+  </div>
+
+  <!-- หน้าต่างตะกร้าสินค้า -->
+  <div id="cart-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>ตะกร้าของคุณ</h2>
+        <button class="close-btn" onclick="closeCartModal()">✕</button>
+      </div>
+      <div id="cart-items"></div>
+      <div class="modal-footer">
+        <div class="total-row">
+          <span>ยอดรวมทั้งหมด:</span>
+          <strong id="modal-total">฿0</strong>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">ยืนยันการสั่งซื้อ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
